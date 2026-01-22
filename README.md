@@ -1,11 +1,10 @@
-# DOCKER COMPOSE BIG DATA — Step 3 (Spark Streaming)
+# DOCKER COMPOSE BIG DATA — Step 4 (HDFS CSV)
 
 ## Contenu
-Spark Master/Worker + job Spark Streaming (fenêtre 1 minute).
+Ajout HDFS + sauvegarde en CSV dans HDFS via InsecureClient.
 
 ## Lancer
 - `docker compose up --build`
-- `docker exec -it <spark-master-container> bash`
 - `spark-submit --master spark://spark-master:7077 /opt/spark-apps/weather_spark.py`
 
 ## Notes
