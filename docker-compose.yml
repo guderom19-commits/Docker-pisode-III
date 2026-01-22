@@ -29,11 +29,30 @@ services:
       - KAFKA_BROKER=kafka:9092
     restart: unless-stopped
 
+  spark-master:
+    image: apache/spark:3.5.0
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    volumes:
+      - ./spark:/opt/spark-apps
+
+  spark-worker:
+    image: apache/spark:3.5.0
+    depends_on:
+      - spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    ports:
+      - "8081:8081"
+
   jupyter:
     image: jupyter/pyspark-notebook:spark-3.5.0
     ports:
       - "8888:8888"
     volumes:
       - ./jupyter/notebooks:/home/jovyan/work
+      - ./spark:/home/jovyan/spark_code
     environment:
       - JUPYTER_ENABLE_LAB=yes
+  
