@@ -1,7 +1,7 @@
-# DOCKER COMPOSE BIG DATA — Step 1 (Jupyter)
+# DOCKER COMPOSE BIG DATA — Step 2 (Kafka + Producer)
 
 ## Contenu
-Jupyter Notebook uniquement via Docker Compose.
+Kafka + Zookeeper + Producer météo (API -> Kafka).
 
 ## Lancer
-- `docker compose up`
+- `docker compose up --build`
