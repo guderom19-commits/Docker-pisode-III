@@ -79,6 +79,21 @@ services:
     environment:
       - JUPYTER_ENABLE_LAB=yes
 
+  airflow:
+    build: ./airflow
+    depends_on:
+      - kafka
+      - namenode
+    ports:
+      - "8088:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+    command: ["airflow", "standalone"]
+
+
 volumes:
   namenode_data:
   datanode_data:
